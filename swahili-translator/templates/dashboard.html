@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard – Swahili Translator{% endblock %}
+
+{% block content %}
+    <main class="content-grid">
+        <section class="card">
+            <h2>Welcome, {{ current_user.username }}!</h2>
+            <p class="small-text">Your saved translation history and favorites appear below.</p>
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span class="stat-label">Total translations</span>
+                    <strong>{{ translations|length }}</strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Favorites</span>
+                    <strong>{{ favorites|length }}</strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Last used</span>
+                    <strong>{{ translations[0].created_at.strftime('%b %d, %Y %H:%M') if translations else '—' }}</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>❤️ Favorites</h3>
+            {% if favorites %}
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Original</th>
+                            <th>Swahili</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in favorites %}
+                            <tr>
+                                <td>{{ item.original_text }}</td>
+                                <td>{{ item.translated_text }}</td>
+                                <td>{{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No favorites yet. Click the Save button on translations you want to keep.</p>
+            {% endif %}
+        </section>
+
+        <section class="card">
+            <h3>Translation history</h3>
+            {% if translations %}
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Original</th>
+                            <th>Swahili</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in translations %}
+                            <tr>
+                                <td>{{ item.original_text }}</td>
+                                <td>{{ item.translated_text }}</td>
+                                <td>{{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No saved translations yet. Use the translator on the home page to get started.</p>
+            {% endif %}
+        </section>
+    </main>
+{% endblock %}

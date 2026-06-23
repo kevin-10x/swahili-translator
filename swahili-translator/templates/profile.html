@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile – Swahili Translator{% endblock %}
+
+{% block content %}
+    <main class="content-grid profile-page">
+        <section class="card">
+            <h2>Account Settings</h2>
+            <div class="profile-info">
+                <div class="info-row">
+                    <label>Username</label>
+                    <strong>{{ user.username }}</strong>
+                </div>
+                <div class="info-row">
+                    <label>Email</label>
+                    <strong>{{ user.email }}</strong>
+                </div>
+                <div class="info-row">
+                    <label>Member since</label>
+                    <strong>{{ user.created_at.strftime('%B %d, %Y') }}</strong>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <a href="{{ url_for('dashboard') }}" class="secondary-btn">← Back to Dashboard</a>
+            </div>
+        </section>
+    </main>
+{% endblock %}

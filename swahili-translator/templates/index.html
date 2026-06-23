@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Translator – Swahili Translator{% endblock %}
+
+{% block content %}
+    <main class="content-grid">
+            <section class="card">
+                <label for="inputText">Enter text to translate</label>
+                <textarea id="inputText" placeholder="Type or paste text here..." rows="8"></textarea>
+
+                <div class="action-row">
+                    <button id="translateBtn" class="primary-btn">Translate</button>
+                    <button id="voiceBtn" class="secondary-btn">🎤 Voice input</button>
+                    <button id="speakBtn" class="secondary-btn">🔊 Listen</button>
+                    <button id="copyBtn" class="secondary-btn">📋 Copy</button>
+                    {% if current_user.is_authenticated %}
+                        <button id="favoriteBtn" class="secondary-btn">❤️ Save</button>
+                    {% endif %}
+                </div>
+
+                <div class="upload-row">
+                    <label for="fileInput">Select a document</label>
+                    <input id="fileInput" type="file" accept=".pdf,image/png,image/jpeg">
+                    <button id="uploadBtn" class="secondary-btn">📎 Translate document</button>
+                </div>
+
+                <div class="helper-row">
+                    <span id="statusMessage" class="status"></span>
+                </div>
+            </section>
+
+            <section class="card">
+                <label for="outputText">Swahili translation</label>
+                <textarea id="outputText" readonly rows="8" placeholder="Translated text appears here..."></textarea>
+
+                <div class="history-panel">
+                    <div class="history-header">
+                        <h2>Translation history</h2>
+                        <button id="clearHistoryBtn" class="ghost-btn">Clear</button>
+                    </div>
+                    <ul id="historyList"></ul>
+                </div>
+            </section>
+    </main>
+{% endblock %}

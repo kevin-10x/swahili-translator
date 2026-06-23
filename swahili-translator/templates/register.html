@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Register – Swahili Translator{% endblock %}
+
+{% block content %}
+    <main class="content-grid">
+        <section class="card auth-card">
+            <h2>Create account</h2>
+            <form method="post" action="{{ url_for('register') }}">
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" required>
+
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" required>
+
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" required>
+
+                <button type="submit" class="primary-btn">Register</button>
+            </form>
+            <p class="small-text">Already have an account? <a href="{{ url_for('login') }}">Login now</a>.</p>
+        </section>
+    </main>
+{% endblock %}
